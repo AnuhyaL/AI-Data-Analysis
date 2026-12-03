@@ -16,7 +16,7 @@ DataInsight AI is an AI-powered analytics web app built with Streamlit. Upload a
 
 The LLM never sees raw rows and never writes code.
 
-1. **Plan:** the model receives only a schema summary (column names, types, min/max/sum, top category values) and returns a JSON plan built from 7 whitelisted operations (`aggregate`, `describe`, `correlation`, `trend`, `forecast`, `anomalies`, `overview`).
+1. **Plan:** the model receives only a schema summary (column names, types, min/max/sum, top category values) and returns a JSON plan built from 7 whitelisted operations (`aggregate`, `describe`, `correlation`, `trend`, `forecast`, `anomalies`, `overview`).  
 2. **Validate and execute:** [`modules/query_engine.py`](modules/query_engine.py) checks every column, aggregation, operator and time grain against the dataset and whitelists. It then builds **parameterised DuckDB SQL** itself, with identifiers quoted and values bound as parameters. Invalid specs are rejected with a clear reason.
 3. **Answer:** the model receives only the computed results and is told to use those numbers alone. When the data can't answer a question, it says so.
 
